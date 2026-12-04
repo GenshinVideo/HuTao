@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Honey Apricot - Hoyoverse AutoSign</title>
-  <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
-  <link rel="stylesheet" href="../css/AutoSign.css">
+  <script src="assets/js/prism.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/prism.css">
 </head>
 
 <body>
@@ -14,219 +15,37 @@
     <video src="movieO.mp4" loop autoplay muted playsinline></video>
   </div>
   <div class="Text">
-    <B>Google Apps Script(GAS)を使用して、原神やスターレイルのログインボーナスを自動的に取得させる</B><BR>
-    <font color="RED">※使用に際して如何なる問題が発生した場合であっても、サイト管理人は一切の責任を負いません。</font><BR><BR>
+    <B>Google Apps Script（GAS）による、HoYoverse作品のログインボーナスを自動で受け取ります。</B><BR>
+    <small>対応作品：原神、崩壊：スターレイル、ゼンレスゾーンゼロ、崩壊3rd、プチプラネット</small><BR>
+    <font color="RED">※使用に際していかなる問題が発生した場合であっても、サイト管理人は一切の責任を負いません。</font><BR><BR>
     <B>概要</B><BR>
     1. 毎日自動でログインボーナスを取得します。<BR>
-    <img src="image/explanation/GenshinImpact.png" width="50%"><img src="image/explanation/HonkaiStarRail.png" width="50%"><BR><BR>
-    2. 取得時にDiscordへ通知を送ることが可能です。<BR>
-    <img src="image/explanation/Discord.png" width="100%"><BR><BR>
+    <img src="assets/img/explanation/GenshinImpact.png" width="50%"><img src="assets/img/explanation/HonkaiStarRail.png" width="50%"><BR><BR>
+    2. 取得結果をDiscordへ通知することができます。<BR>
+    <img src="assets/img/explanation/Discord.png" width="100%"><BR><BR>
     <BR><BR><BR>
     <B>設定方法</B><BR>
-    1. 『<a href="https://script.google.com/home/my" rel="nofollow">Google Apps Script</a>』から『新しいプロジェクト』を選択して、以下のコード(189行)全文を貼り付けます。<BR>
-    <pre class="prettyprint lang-css linenums:">const Accounts = [
-  { accountName: "アカウント名",
-    Genshin: true,
-    StarRail: false,
-    ZenlessZoneZero: false,
-    Honkai3rd: false,
-    token: "ltuid_v2=000000000; ltoken_v2=v2_OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO;" }
-];
+    1. 『<a href="https://script.google.com/home/my" rel="nofollow">Google Apps Script</a>』から『新しいプロジェクト』を選択して、以下のコード(233行)をすべて貼り付けます。<BR>
 
-const discord_notify = true;
-const discord_silent = false;
-const myDiscordID = "000000000000000000";
-const discordWebhook = "https://discord.com/api/webhooks/0000000000000000000/OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO";
+    <pre class="language-javascript line-numbers"><code id="source" class="language-javascript"></code></pre><BR>
+    <script>fetch("assets/code/AutoSign.js").then(r=>r.text()).then(code=>{source.textContent=code;Prism.highlightElement(source);});</script>
 
-/** /_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
-※上記が設定項目になります。設定方法につきましては"Honey Apricot"よりご確認下さい。
-　Honey Apricot（https://genshinvideo.github.io/HuTao/）＞胡蝶の夢と泡沫の夢。＞AutoSign
-※正常に動作しない可能性がありますので、ここより以下のコードは書き換えないで下さい。
-/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/ **/
-
-const urlDict = {
-  Genshin: 'https://sg-hk4e-api.hoyolab.com/event/sol/sign?lang=ja-jp&act_id=e202102251931481',
-  StarRail: 'https://sg-public-api.hoyolab.com/event/luna/hkrpg/os/sign?lang=ja-jp&act_id=e202303301540311',
-  ZZZ: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign?lang=ja-jp&act_id=e202406031448091',
-  Honkai3rd: 'https://sg-public-api.hoyolab.com/event/mani/sign?lang=ja-jp&act_id=e202110291205111'
-}
-
-const games = {
-  Genshin: {
-    name: '原神　　　　　　　',
-    infoUrl: 'https://sg-hk4e-api.hoyolab.com/event/sol/info?lang=ja-jp&act_id=e202102251931481',
-    homeUrl: 'https://sg-hk4e-api.hoyolab.com/event/sol/home?lang=ja-jp&act_id=e202102251931481'
-  },
-  StarRail: {
-    name: '崩壊：スターレイル',
-    infoUrl: 'https://sg-public-api.hoyolab.com/event/luna/hkrpg/os/info?lang=ja-jp&act_id=e202303301540311',
-    homeUrl: 'https://sg-public-api.hoyolab.com/event/luna/hkrpg/os/home?lang=ja-jp&act_id=e202303301540311'
-  },
-  ZZZ: {
-    name: 'ゼンレスゾーンゼロ',
-    infoUrl: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/info?lang=ja-jp&act_id=e202406031448091',
-    homeUrl: 'https://sg-public-api.hoyolab.com/event/luna/zzz/os/home?lang=ja-jp&act_id=e202406031448091'
-  },
-  Honkai3rd: {
-    name: '崩壊３ｒｄ　　　　',
-    infoUrl: 'https://sg-public-api.hoyolab.com/event/mani/info?lang=ja-jp&act_id=e202110291205111',
-    homeUrl: 'https://sg-public-api.hoyolab.com/event/mani/home?lang=ja-jp&act_id=e202110291205111'
-  }
-};
-
-function main() {
-  const messages = Accounts.map(autoSignFunction);
-  if (discord_notify) {
-    const hoyolabResp = `${discordPing()}\`\`\`\n${messages.join('\`\`\`\`\`\`\n')}\`\`\``;
-    if (discordWebhook) {
-      postWebhook(hoyolabResp);
-    }
-  }
-}
-function discordPing() {
-  return myDiscordID ? `<@${myDiscordID}>` : '';
-}
-
-function createOptions(method, token, extraHeaders = {}) {
-  const headers = {
-    'Cookie': token,
-    'Accept': 'application/json, text/plain, */*',
-    'Accept-Encoding': 'gzip, deflate, br',
-    'Connection': 'keep-alive',
-    'x-rpc-app_version': '2.34.1',
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36',
-    'x-rpc-client_type': '4',
-    'Referer': 'https://act.hoyolab.com/',
-    'Origin': 'https://act.hoyolab.com',
-    ...extraHeaders
-  };
-  return {
-    method,
-    headers,
-    muteHttpExceptions: true,
-  };
-}
-
-function autoSignFunction({ token, Genshin, StarRail, ZenlessZoneZero, Honkai3rd, accountName }) {
-  const urls = [];
-  const postOptionsList = [];
-  const getOptionsList = [];
-  if (Genshin) {
-    urls.push(urlDict.Genshin);
-    postOptionsList.push(createOptions('POST', token, {}));
-    getOptionsList.push(createOptions('GET', token, {}));
-  }
-  if (StarRail) {
-    urls.push(urlDict.StarRail);
-    postOptionsList.push(createOptions('POST', token, { 'x-rpc-signgame': 'hkrpg' }));
-    getOptionsList.push(createOptions('GET', token, { 'x-rpc-signgame': 'hkrpg' }));
-  }
-  if (ZenlessZoneZero) {
-    urls.push(urlDict.ZZZ);
-    postOptionsList.push(createOptions('POST', token, { 'x-rpc-signgame': 'zzz' }));
-    getOptionsList.push(createOptions('GET', token, { 'x-rpc-signgame': 'zzz' }));
-  }
-  if (Honkai3rd) {
-    urls.push(urlDict.Honkai3rd);
-    postOptionsList.push(createOptions('POST', token, {}));
-    getOptionsList.push(createOptions('GET', token, {}));
-  }
-
-  let response = `${accountName}\n`;
-
-  const httpResponses = UrlFetchApp.fetchAll(urls.map((url, i) => ({
-    url,
-    ...postOptionsList[i]
-  })));
-  for (const [i, hoyolabResponse] of httpResponses.entries()) {
-    console.log(JSON.parse(hoyolabResponse));
-    const checkInResult = JSON.parse(hoyolabResponse).message;
-    console.log(checkInResult);
-    const enGameName = Object.keys(urlDict).find(key => urlDict[key] === urls[i]);
-    const gameName = games[enGameName].name;
-    const bannedCheck = JSON.parse(hoyolabResponse).data?.gt_result?.is_risk;
-
-    if (bannedCheck) {
-      response += `\n${gameName} ≫ CAPTCHA認証に失敗しました。手動でログインを試みて下さい。`;
-    } else {
-      response = processGameCheckIn(gameName, checkInResult, games[enGameName].infoUrl, games[enGameName].homeUrl, response, getOptionsList[i]);
-    }
-  }
-  return response;
-}
-
-function processGameCheckIn(gameName, checkInResult, infoUrl, homeUrl, response, getOptions) {
-  if (checkInResult === "OK") {
-    const daysData = fetchData(infoUrl, getOptions);
-    const itemData = fetchData(homeUrl, getOptions);
-    if (daysData && itemData) {
-      response += `\n${gameName} ≫［${daysData.data.total_sign_day}日目］` + 
-                  `${itemData.data.awards[daysData.data.total_sign_day - 1].name} ` +
-                  `(${itemData.data.awards[daysData.data.total_sign_day - 1].cnt})`;
-    } else {
-      response += `\n${gameName} ≫ データの取得に失敗しました。`;
-    }
-  } else {
-    response += `\n${gameName} ≫ ${checkInResult}`;
-  }
-  return response;
-}
-
-function fetchData(url, getOptions) {
-  try {
-    return JSON.parse(UrlFetchApp.fetch(url, getOptions));
-  } catch (error) {
-    console.error(`Error fetching data from ${url}:`, error);
-    return null;
-  }
-}
-
-function postWebhook(data) {
-  try {
-    var bot = JSON.parse(UrlFetchApp.fetch('https://raw.githubusercontent.com/GenshinVideo/HuTao/main/AutoSign/bot.json'));
-    var RandomSelect = Math.floor(Math.random() * bot.data[0].count);
-  } catch (e) {
-    var bot = JSON.parse(JSON.stringify({
-      list: [
-        {
-          "name": "ニィロウ",
-          "avatar": "https://webstatic.hoyoverse.com/upload/contentweb/2022/09/28/a5f2a564298709911b3ceef0289d183c_7626591551165379807.png"
-        }
-      ]
-    }));
-    var RandomSelect = 0;
-  }
-
-  const payload = JSON.stringify({
-    'username': bot.list[RandomSelect].name,
-    'avatar_url': bot.list[RandomSelect].avatar,
-    'content': data,
-    ...(discord_silent ? { 'flags': 4096 } : {})
-  });
-
-  const options = {
-    method: 'POST',
-    contentType: 'application/json',
-    payload: payload,
-    muteHttpExceptions: true
-  };
-
-  UrlFetchApp.fetch(discordWebhook, options);
-}</pre><BR>
+    <BR>
   2. ［GAS］アカウント情報を書き換えます。（青文字を参考にして下さい。）
-  <pre class="prettyprint lang-css linenums:">const Accounts = [
+  <pre class="language-javascript line-numbers"><code>const Accounts = [
   { accountName: "アカウント名",  /** 自由に書き換えられます。 **/
     Genshin: true, /** ログインボーナスを取得して欲しい場合は『true』に、そうでない場合は『false』と書き換えます。 **/
     StarRail: false,
     ZenlessZoneZero: false,
     Honkai3rd: false,
-    token: "ltuid_v2=000000000; ltoken_v2=v2_000000000;" }  /** アカウントのCookie情報に書き換えて下さい。 **/
-];</pre><BR>
+    PetitPlanet: false,
+    token: "ltuid_v2=000000000; ltoken_v2=v2_000000000;" }  /** アカウントのCookie情報を入力して下さい。 **/
+];</code></pre><BR>
   　※『アカウントのCookie情報』は以下の手順から取得することが可能です。<BR>
   　　『<a href="https://act.hoyolab.com/ys/event/signin-sea-v3/index.html?act_id=e202102251931481" rel="nofollow">ログインボーナスページ</a>』にてログインが行われている状態で、下記JavaScriptをコンソールから実行することで、アカウントのCookie情報がクリップボードに保存されます。<BR>
   　　コンソールはショートカットから開くことが可能です。（例：Chrome［Ctrl + Shift + I］）<BR>
   　※エラーが発生する場合は、再ログインやブラウザの変更を試みて下さい。それでも動作しない場合はCookie-Editorなどのアドオンを利用して必要なCookie情報を取得して下さい。
-  <pre class="prettyprint lang-css linenums:">function getCookie(name) {
+  <pre class="language-javascript line-numbers"><code>function getCookie(name) {
   var value = `; ${document.cookie}`;
   var parts = value.split(`; ${name}=`);
   if (parts.length === 2) return parts.pop().split(';').shift();
@@ -237,30 +56,32 @@ if (document.cookie.includes('ltoken=')) {
 } else if (document.cookie.includes('ltoken_v2=')) {
    token = `ltuid_v2=${getCookie('ltuid_v2')}; ltoken_v2=${getCookie('ltoken_v2')};`;
 }
-copy(token);</pre>
+copy(token);</code></pre>
   　スマートフォンなど、コンソールからJavaScriptを実行出来ない場合は『<a href='javascript:var value=document.cookie;var token="Error";if(document.cookie.includes("ltoken=")){var ltuid=value.replace(/^.*?(ltuid=[^;]*?);.*?$/,"$1;");var ltoken=value.replace(/^.*?(ltoken=[^;]*?);.*?$/,"$1;");var token=ltuid+" "+ltoken;}else if(document.cookie.includes("ltoken_v2=")){var ltuid_v2=value.replace(/^.*?(ltuid_v2=[^;]*?);.*?$/,"$1;");var ltoken_v2=value.replace(/^.*?(ltoken_v2=[^;]*?);.*?$/,"$1;");var token=ltuid_v2+" "+ltoken_v2;}prompt("%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%AECookie%E6%83%85%E5%A0%B1",token);'>ブックマークレット</a>』を利用して下さい。<BR>
   　※ブックマークレットとは、リンクをブックマークし、該当ページでそのブックマークを開くことでJavaScriptが実行されるというものです。<BR>
   <BR>
-  　アカウントが複数ある場合は、行を増やし同じ作業を行って下さい。
-  <pre class="prettyprint lang-css linenums:">const Accounts = [
+  3. アカウントが複数ある場合は、以下のように行を追加し、同様の設定を行ってください。 
+  <pre class="language-javascript line-numbers"><code>const Accounts = [
   { accountName: "アカウント名",
     Genshin: true,
     StarRail: false,
     ZenlessZoneZero: false,
     Honkai3rd: false,
+    PetitPlanet: false,
     token: "ltuid_v2=000000000; ltoken_v2=v2_000000000;" },
   { accountName: "アカウント名 2",
     Genshin: true,
     StarRail: false,
     ZenlessZoneZero: false,
     Honkai3rd: false,
+    PetitPlanet: false,
     token: "ltuid_v2=000000000; ltoken_v2=v2_000000000;" }
-];</pre><BR>
+];</code></pre><BR>
   4. ［GAS］Discordの通知設定を書き換えます。（青文字を参考にして下さい。）
-  <pre class="prettyprint lang-css linenums:9">const discord_notify = true; /** Discordに通知を送信する場合は『true』を、そうでない場合は『false』と書き換えます。 **/
+  <pre class="language-javascript line-numbers"><code>const discord_notify = true; /** Discordに通知を送信する場合は『true』を、そうでない場合は『false』と書き換えます。 **/
 const discord_silent = false; /** 通知を行う際に、通知音を鳴らさない場合は『true』を、そうでない場合は『false』と書き換えます。 **/
 const myDiscordID = "000000000"; /** 通知を行う際に、自身にメンションする場合は『ユーザーID』を、そうでない場合は『空（""）』に書き換えます。 **/
-const discordWebhook = "https://discord.com/api/webhooks/000000000/OOOOOOOOO"; /** 通知を行う際に、メッセージを送信するテキストチャンネルのウェブフックURLに書き換えて下さい。 **/</pre>
+const discordWebhook = "https://discord.com/api/webhooks/000000000/OOOOOOOOO"; /** 通知を行う際に、メッセージを送信するテキストチャンネルのウェブフックURLに書き換えて下さい。 **/</code></pre>
   　※『ユーザーID』と『ウェブフックURL』はDiscordから取得することが可能です。<BR>
   　・ユーザーID<BR>
   　　<font color="#00FFFF">設定</font>≫<font color="#00FFFF">詳細設定</font>≫<font color="#00FFFF">開発者モード</font>をONにした後、設定を閉じ、左下の自身のアイコンをクリックし、<font color="#00FFFF">ユーザーIDをコピー</font>を選択<BR>
@@ -270,7 +91,7 @@ const discordWebhook = "https://discord.com/api/webhooks/000000000/OOOOOOOOO"; /
   <BR>
   5. ［GAS］実行のテストを行う。<BR>
   　スクリプトの書き換えが完了したら保存を行い、画面上部にある<font color="#00FFFF">実行</font>ボタンをクリックして実際の処理を確認します。<BR>
-  　ログインボーナスの取得或いは、Discordへ通知が送られていれば正常に動作していることを示しています。<BR>
+  　ログインボーナスの取得、またはDiscordへ通知が送られていれば正常に動作していることを示しています。<BR>
   <BR>
   6. ［GAS］トリガーを設定する。<BR>
   　画面左にあるタブから<font color="#00FFFF">トリガー</font>を選択し、<font color="#00FFFF">トリガーを追加</font>をクリック。<BR>
