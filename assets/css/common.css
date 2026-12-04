@@ -2,14 +2,15 @@ html, body {
   background: #DDD;
   cursor: default;
   height: 100%;
+  margin: 0;
 }
 
 .notice-main {
   border: none;
-  width: 1920px;
-  max-width: 100%;
-  margin: 0 auto;
-  height: 100%;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: 100vh;
   display: block;
 }
 
