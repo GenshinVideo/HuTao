@@ -72,12 +72,13 @@ document.addEventListener("DOMContentLoaded", function () {
     LauncherVideo: "LauncherVideo/",
     Resource: "Resource/",
     ResourceArchive: "ResourceArchive/",
+    SakuraWidget: "SakuraWidget/",
     AutoSign: "AutoSign/",
     AutoSign2: "AutoSign2/",
     Gallery: "Gallery/",
+    FontGenerator: "FontGenerator/",
     ChronoHook: "ChronoHook/",
     ClockWidget: "ClockWidget/",
-    FontGenerator: "FontGenerator/",
     31: "31/",
   };
 
